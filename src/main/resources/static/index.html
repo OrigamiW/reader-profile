@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reader profile · Bookleaf</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="fern" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#cbdeba"/>
+        <circle cx="72" cy="44" r="29" fill="#f5df9d"/>
+        <path d="M-5 74Q27 61 45 82T126 76V130H-5" fill="#a0be94"/>
+        <path d="M44 122Q40 67 80 18M61 123Q69 93 95 75" fill="none" stroke="#205543" stroke-width="2.8"/>
+        <path fill="#205543" d="M45 105Q18 99 15 68Q39 76 45 105M47 85Q18 69 26 40Q48 55 47 85M53 67Q32 45 44 24Q59 43 53 67M63 46Q51 26 65 13Q71 29 63 46M72 29Q76 10 94 10Q86 26 72 29"/>
+        <path fill="#398162" d="M47 89Q51 64 88 62Q73 86 47 89M53 68Q61 41 96 42Q77 64 53 68M64 46Q74 26 99 28Q88 41 64 46M44 110Q50 87 70 86Q67 103 44 110M66 110Q81 86 111 94Q96 111 66 110M81 88Q86 66 110 64Q98 84 81 88"/>
+        <g fill="#f9efc4"><circle cx="20" cy="57" r="2"/><circle cx="99" cy="55" r="2"/><circle cx="35" cy="32" r="2"/></g>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#f8d9a3"/>
+        <circle cx="56" cy="54" r="27" fill="#d76637"/>
+        <path d="M56 18V9M38 23L32 14M25 36L15 30M21 53H9M74 23L79 14M87 36L96 30M91 53H102" stroke="#d76637" stroke-width="2.7" stroke-linecap="round"/>
+        <path d="M0 72Q23 62 44 65T86 56Q109 45 125 48V120H0" fill="#e5a459"/>
+        <path d="M0 65Q21 51 66 75T125 72V123H0" fill="#b15037"/>
+        <path d="M-2 107Q31 95 62 90T125 64V123H-2" fill="#753e35"/>
+        <path d="M25 120Q77 84 116 90M28 94Q54 82 72 85" fill="none" stroke="#f3c583" stroke-width="2"/>
+      </symbol>
+      <symbol id="moon" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#303e61"/>
+        <path d="M68 13a25 25 0 1 0 16 41A24 24 0 0 1 68 13" fill="#ffe5a7"/>
+        <g fill="#ffedc7">
+          <path d="M27 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM87 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+          <circle cx="94" cy="46" r="1.6"/><circle cx="39" cy="21" r="1.5"/><circle cx="21" cy="56" r="1.4"/><circle cx="31" cy="49" r="1"/>
+        </g>
+        <path d="M-2 88L24 60 47 79 76 68 101 56 132 74V131H-2" fill="#7286a5"/>
+        <path d="M-2 75L18 86 50 69 77 88 110 61 126 74V125H-2" fill="#475a80"/>
+        <path d="M0 85Q14 75 49 92T124 80V125H0" fill="#1c2f4c"/>
+        <path d="M32 94L44 62 56 96ZM10 91L21 69 32 91ZM67 108L78 82 87 108ZM77 99L93 67 108 99Z" fill="#1c2f4c"/>
+      </symbol>
+      <symbol id="wave" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#b2d9dc"/>
+        <circle cx="79" cy="40" r="21" fill="#fff0bf"/>
+        <path d="M18 37Q23 34 29 40Q31 31 39 31M37 22Q43 20 48 26Q51 19 56 19" stroke="#235c6d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M-5 64Q17 48 37 60T79 58T125 59V125H-5" fill="#549fa4"/>
+        <path d="M-5 78Q18 87 47 69T94 69Q112 80 128 66V125H-5" fill="#1e7082"/>
+        <path d="M-5 78Q18 87 47 69T94 69Q112 80 128 66M11 98Q34 107 62 87T110 96" stroke="#e1f1dc" stroke-width="3" fill="none"/>
+        <path d="M-5 75Q23 65 65 86T130 81V125H-5" fill="#144d65"/>
+        <path d="M-5 85Q23 75 65 96T130 91" stroke="#549fa4" stroke-width="3" fill="none"/>
+      </symbol>
+      <symbol id="sprig" viewBox="0 0 130 160">
+        <g fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M0 5Q7 123 129 159M8 53Q39 41 27 12Q12 19 8 53M18 79Q32 75 44 38Q20 51 18 79M38 107Q64 96 66 65Q40 81 38 107M66 131Q93 118 94 91Q70 104 66 131M95 146Q119 139 126 115Q98 122 95 146M30 98Q21 118 1 114M53 122Q26 140 1 126M90 144Q48 163 14 139"/>
+          <path d="M27 12L8 53M44 38L18 79M66 65L38 107M94 91L66 131M126 115L95 146M29 98Q17 101 1 114M53 122Q29 116 1 126M90 144Q49 127 14 139"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M3 13Q11 12 20 19Q29 12 37 13V32Q26 32 20 37Q14 32 3 32Z" fill="currentColor"/>
+          <path d="M20 20V38M7 19Q13 19 16 23M7 25Q13 25 16 29M33 19Q27 19 24 23M33 25Q27 25 24 29" stroke="var(--paper)" stroke-width="1.8" fill="none"/>
+          <path d="M19 15Q18 2 32 2Q30 15 19 15M17 14Q7 14 7 5Q16 5 17 14" fill="#9c6733"/>
+        </svg>
+        Bookleaf
+      </div>
+      <button id="reset" class="link" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4V10H9M3 10A9 9 0 1 1 5 18"/></svg>
+        Restore sample
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Reader profile</h1>
+    <div class="layout">
+      <section class="card" aria-label="Reader card preview">
+        <svg class="sprig left" viewBox="0 0 130 160" aria-hidden="true"><use href="#sprig"/></svg>
+        <svg class="sprig right" viewBox="0 0 130 160" aria-hidden="true"><use href="#sprig"/></svg>
+        <div class="portrait">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><use id="portrait-art" href="#fern"/></svg>
+        </div>
+        <div class="details">
+          <p class="plate">Reader card</p>
+          <h2 id="name-preview" dir="auto"></h2>
+          <p id="contact-preview" dir="auto"></p>
+          <div id="signature-block" hidden>
+            <div class="divider" aria-hidden="true">✦</div>
+            <p id="signature-preview" dir="auto"></p>
+          </div>
+        </div>
+      </section>
+      <form novalidate aria-label="Edit reader profile">
+        <fieldset id="fields" disabled>
+          <fieldset class="avatar-field">
+            <legend>Choose an avatar</legend>
+            <div class="avatars">
+              <label><input type="radio" name="avatar" value="fern" aria-label="Fern" aria-describedby="avatar-error" checked>
+                <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#fern"/></svg></label>
+              <label><input type="radio" name="avatar" value="sun" aria-label="Sun" aria-describedby="avatar-error">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sun"/></svg></label>
+              <label><input type="radio" name="avatar" value="moon" aria-label="Moon" aria-describedby="avatar-error">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#moon"/></svg></label>
+              <label><input type="radio" name="avatar" value="wave" aria-label="Wave" aria-describedby="avatar-error">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#wave"/></svg></label>
+            </div>
+            <p class="error" id="avatar-error" hidden></p>
+          </fieldset>
+
+          <label for="displayName">Display name</label>
+          <input type="text" name="displayName" id="displayName" dir="auto" autocomplete="nickname" required maxlength="40" aria-describedby="displayName-error">
+          <p class="error" id="displayName-error" hidden></p>
+
+          <label for="contactInfo">Contact info</label>
+          <input type="text" name="contactInfo" id="contactInfo" dir="auto" maxlength="100" placeholder="Email or social handle" aria-describedby="contactInfo-error">
+          <p class="error" id="contactInfo-error" hidden></p>
+
+          <label for="signature">Signature <span id="counter"></span></label>
+          <textarea name="signature" id="signature" maxlength="160" dir="auto" rows="3" placeholder="A line about your reading life" aria-describedby="signature-error"></textarea>
+          <p class="error" id="signature-error" hidden></p>
+        </fieldset>
+        <p id="problem" role="alert" class="error" hidden></p>
+        <div class="actions">
+          <p id="status" role="status">Loading profile…</p>
+          <button type="button" id="retry" hidden>Try again</button>
+          <button type="button" class="link" id="discard" hidden>Discard</button>
+          <button type="submit" id="save" disabled>Save changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+    <h2 id="confirm-title">Restore sample profile?</h2>
+    <p id="confirm-copy">Your saved profile and any unsaved edits will be replaced with the sample.</p>
+    <div class="buttons">
+      <button type="button" id="cancel" class="link" autofocus>Cancel</button>
+      <button type="button" id="restore">Restore sample</button>
+    </div>
+  </dialog>
+</body>
+</html>
