@@ -1,36 +1,28 @@
-# 读者资料编辑器
+# ReadQuest · 个人资料模块
 
-[English](README.md)
+[English](README.md) · [团队原项目](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/tree/bea58e23cf97977244624e5732cbeb4200919f7b)
 
-读者可以选择头像、修改显示名、填写联系方式和个性签名。输入时，读者卡片会实时预览修改。保存后，页面将四个字段发送给 Spring Boot 接口。在同一浏览器会话中刷新页面，就能看到已保存的资料。
+我在 Daily Reading Tracker 团队中负责个人资料模块。读者和管理员都可以查看自己的资料、上传头像、修改用户名和签名，以及更改密码。
 
-[查看编辑器与读者卡片截图](images/profile.png)
+[读者资料页](src/main/resources/templates/readinglog/profile.html)和[管理员资料页](src/main/resources/templates/administration/admin-profile.html)各自保留了对应角色的导航菜单，共用一套[页面样式](src/main/resources/static/css/readinglog/profile.css)和[交互逻辑](src/main/resources/static/js/readinglog/profile.js)。
 
-## 项目背景
+## 修改用户名时发生了什么
 
-我在[在线阅读追踪团队项目](https://github.com/EthanTianyiWu/Daily-Reading-Tracker)中参与开发了用户资料模块。原始仓库的[资料控制器](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/blob/bea58e23cf97977244624e5732cbeb4200919f7b/src/main/java/com/group20/dailyreadingtracker/user/UserController.java#L33)、[资料展示对象](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/blob/bea58e23cf97977244624e5732cbeb4200919f7b/src/main/java/com/group20/dailyreadingtracker/user/UserVo.java#L15)和[用户模型](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/blob/bea58e23cf97977244624e5732cbeb4200919f7b/src/main/java/com/group20/dailyreadingtracker/user/User.java#L56)中保留了我与队友的共同署名。
+1. [前端表单](src/main/resources/static/js/readinglog/profile.js#L54-L104)检查用户名是否为 4 至 20 个字符，然后把用户名和签名一起提交给服务器。
+2. [Spring MVC 控制器](src/main/java/com/group20/dailyreadingtracker/user/UserController.java#L139-L166)根据当前登录账号查找用户。如果新用户名已被占用，页面会在输入框旁显示提示。如果可以使用，系统会同步更新违规记录中的用户名。
+3. 保存后，控制器通过 [UserVo](src/main/java/com/group20/dailyreadingtracker/user/UserVo.java#L48-L58) 返回更新后的资料，页面直接显示新的用户名和签名。
 
-本仓库重新实现了可以单独运行的资料编辑流程。[前端](src/main/resources/static/)在本地保留草稿，方便预览或放弃修改。[后端](src/main/java/io/github/origamiw/reader/ProfileController.java)为每个 HTTP 会话分别保存一份资料。新会话从虚构读者的示例资料开始，连续 30 分钟无操作后会话失效。
+## 其他功能与测试
 
-## 本地运行
+| 功能 | 原始实现 |
+| --- | --- |
+| 加载资料 | [控制器](src/main/java/com/group20/dailyreadingtracker/user/UserController.java#L53-L80)读取当前用户的资料，分别加载读者或管理员页面。 |
+| 更换头像 | [前端](src/main/resources/static/js/readinglog/profile.js#L10-L52)上传 JPEG 或 PNG 图片。[后端](src/main/java/com/group20/dailyreadingtracker/user/UserController.java#L82-L119)保存新文件并更新头像文件名。 |
+| 修改密码 | [表单](src/main/resources/static/js/readinglog/profile.js#L106-L188)检查新密码的格式和两次输入是否一致。[后端](src/main/java/com/group20/dailyreadingtracker/user/UserController.java#L121-L137)核对当前密码，保存新密码后发送邮件通知。 |
+| 单元测试 | [9 个测试用例](src/test/java/com/group20/dailyreadingtracker/user/UserControllerTest.java)覆盖资料页加载、头像上传、密码修改和用户名冲突。 |
 
-使用 JDK 17 或 21、Maven 3.9，在仓库根目录执行以下命令，运行测试并启动应用。
+## 源码与分工
 
-```sh
-mvn clean package
-java -jar target/reader-profile-1.0.0.jar
-```
+这里保留了[团队提交 `bea58e2`](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/commit/bea58e23cf97977244624e5732cbeb4200919f7b) 中的个人资料模块及其测试，文件路径与源码保持原样。我和 Sofiia Mamonova 在 [UserController](src/main/java/com/group20/dailyreadingtracker/user/UserController.java#L24-L35) 和 [UserVo](src/main/java/com/group20/dailyreadingtracker/user/UserVo.java#L5-L17) 中共同署名。
 
-打开[读者资料页](http://127.0.0.1:8080/)，修改头像和签名，保存后刷新页面。在独立的隐私浏览窗口中访问同一地址，可以看到另一份独立资料。恢复示例只会重置当前会话。
-
-## 接口与校验
-
-| 方法 | 路径 | 功能 |
-| --- | --- | --- |
-| GET | `/api/profile` | 读取当前会话中的资料。 |
-| PUT | `/api/profile` | 校验四个字段，全部通过后替换已保存的资料。 |
-| POST | `/api/profile/reset` | 恢复示例资料。 |
-
-[资料对象](src/main/java/io/github/origamiw/reader/Profile.java)将显示名、联系方式和签名的长度分别限制为 40、100 和 160 个字符。显示名不能留空或只含空白字符，联系方式和签名可以清空。四种头像的标识为 `fern`、`sun`、`moon` 和 `wave`。
-
-[MockMvc 测试](src/test/java/io/github/origamiw/reader/ProfileControllerTest.java)覆盖正常修改、无效请求、会话隔离和重置。校验失败时，已保存的资料保持不变。
+运行模块和测试需要[完整项目](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/tree/bea58e23cf97977244624e5732cbeb4200919f7b)。共用的 [User 实体](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/blob/bea58e23cf97977244624e5732cbeb4200919f7b/src/main/java/com/group20/dailyreadingtracker/user/User.java#L108-L118)、[密码修改请求](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/blob/bea58e23cf97977244624e5732cbeb4200919f7b/src/main/java/com/group20/dailyreadingtracker/user/PasswordChangeRequest.java)和[导航样式](https://github.com/EthanTianyiWu/Daily-Reading-Tracker/blob/bea58e23cf97977244624e5732cbeb4200919f7b/src/main/resources/static/css/readinglog/home.css)保留在原仓库。
