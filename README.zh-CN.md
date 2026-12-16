@@ -4,6 +4,8 @@
 
 我在 Daily Reading Tracker 团队中负责个人资料模块。读者和管理员都可以查看自己的资料、上传头像、修改用户名和签名，以及更改密码。
 
+![使用默认头像和示例账号的读者资料页](images/readquest-profile.png)
+
 [读者资料页](src/main/resources/templates/readinglog/profile.html)和[管理员资料页](src/main/resources/templates/administration/admin-profile.html)各自保留了对应角色的导航菜单，共用一套[页面样式](src/main/resources/static/css/readinglog/profile.css)和[交互逻辑](src/main/resources/static/js/readinglog/profile.js)。
 
 ## 修改用户名时发生了什么

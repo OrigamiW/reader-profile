@@ -4,6 +4,8 @@
 
 I was responsible for the profile module in Daily Reading Tracker. Readers and administrators can view their account details, upload a photo, edit their username and signature, and change their password.
 
+![Reader profile with the default avatar and sample account details](images/readquest-profile.png)
+
 The [reader page](src/main/resources/templates/readinglog/profile.html) and [administrator page](src/main/resources/templates/administration/admin-profile.html) have different navigation menus. They share the same [stylesheet](src/main/resources/static/css/readinglog/profile.css) and [JavaScript](src/main/resources/static/js/readinglog/profile.js).
 
 ## What happens when a reader changes their username
